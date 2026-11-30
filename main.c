@@ -1,17 +1,17 @@
 //compile with "gcc main.c -o marioLetters -lncurses -lm"
 //run with "./marioLetters"
 //***PLEASE SET TERMINAL TO A LARGER HEIGHT (25) PRIOR TO HITTING SPACE*/
-
+//angie10 start
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 #include <ncurses.h>
-#include <panel.h>
-#include <stdbool.h> //angie1 just this line
+//#include <panel.h>//might not need
+#include <stdbool.h>
 #include <math.h>
 
 //Removal: #define CASTLE_WIDTH 33
-
+//tiff1 add start
 //declaration of gamestates
 typedef enum {
     IDLE, //Removal: may not need idle
@@ -21,7 +21,7 @@ typedef enum {
     FALL,
     WIN
 }GameState;
-
+//tiff1 add end
 //angie2 start
 struct enemy{
     int enemyX;
@@ -37,22 +37,22 @@ struct star{
 };
 //angie2 end
 
-
+//tiff add
 GameState currentState = IDLE; //starting gamestate
 
 
-char spriteChanger(char spriteVal, GameState currentState);
-int randomizer(char direction, int worldLength);
+char spriteChanger(char spriteVal, GameState currentState);//tiff add
+int randomizer(char direction, int worldLength);//angie add
 void gameOver(void);
 void gameWin(void);
-int collisionChecker(struct enemy enemies[], int numEnemies, int holes[]);
-void drawGround(void);
-void drawEnemies(struct enemy enemies[], int numEnemies, int cameraX);
-void drawStars(struct star stars[], int numStars, int cameraX);
-void drawCastle(int screenX);
-void drawMario(bool stario, int Y, int X, char sprite);
-bool starioChecker(float marioX, float marioY, int numStars, struct star stars[]);
-void drawCastleBuffer(int y, int x, const char *line);
+int collisionChecker(struct enemy enemies[], int numEnemies, int holes[]);//tiffmon add
+void drawGround(void); //tiffmon add
+void drawEnemies(struct enemy enemies[], int numEnemies, int cameraX);//angiemon add
+void drawStars(struct star stars[], int numStars, int cameraX);//angiemon add
+void drawCastle(int screenX);//tiff add
+void drawMario(bool stario, int Y, int X, char sprite);//tiffmon add
+bool starioChecker(float marioX, float marioY, int numStars, struct star stars[]);//angiemon add
+void drawCastleBuffer(int y, int x, const char *line);//tiff add
 
 float marioX = 0.0f; //the sprite's location at start
 float marioY = 20.0f; //the sprite's location at start
@@ -63,9 +63,9 @@ int worldY = 0; //may not need but the world Y location
 int floorHeight = 20;
 bool started = false;
 char sprite;
-char starSprite = '*';
-char enemiesSprite = 'E';
-int worldLength;
+char starSprite = '*'; //angie add
+char enemiesSprite = 'E'; //angie add
+int worldLength; //angie add and set to 200 for now
 float oldMarioX;
 float oldMarioY;
 
@@ -82,10 +82,11 @@ int main(){
     float starioStartX = -1;
     bool hole = false;
 
-    printf("Working");
+    //printf("Working");
 
-    sprite = spriteChanger('I',IDLE); //starting sprite for character
+    //sprite = spriteChanger('I',IDLE); //starting sprite for character
     initscr();//angie4 just this line
+    //tiff5mon start
     if(LINES < 25){
         endwin();
         printf("Please resize terminal to at least 25 rows.\n");
@@ -94,6 +95,7 @@ int main(){
     keypad(stdscr, TRUE); 
     noecho();
     curs_set(0);
+    //angie4mon start
     srand(time(NULL));
     worldLength = (rand() % 500) + 300;
     
@@ -102,7 +104,7 @@ int main(){
     init_pair(1, COLOR_RED, COLOR_BLACK); //enemy color
     init_pair(2, COLOR_YELLOW, COLOR_BLACK); //star color
     init_pair(3, COLOR_GREEN, COLOR_BLACK); //stario color
-
+//angie4mon end
     if(started == false){
         mvprintw(0,10, "Press space to start");
     } else {
@@ -114,9 +116,11 @@ int main(){
     nodelay(stdscr, TRUE); //makes it so the frame are not waiting for another input each frame
     move(marioY,marioX);
 
+    //angie5 start
     //number enemies & locations assignments
     int numEnemies = worldLength/20;
     struct enemy enemies[numEnemies];
+    //angie5 end
 
     char floor[worldLength];
     int holes[numEnemies];
@@ -126,17 +130,17 @@ int main(){
     }
 
     int h = 0;
-
+    //angie6 start
     for(int e = 0; e < numEnemies; e++){
         enemies[e].enemyX = randomizer('x', worldLength);
         enemies[e].enemyY = randomizer('y', worldLength);
         enemies[e].moveCounterX = randomizer('y', worldLength) - 18;
         enemies[e].ascend = true;
-        if(enemies[e].enemyY < floorHeight){
-            floor[enemies[e].enemyX] = ' ';
-            holes[h] = enemies[e].enemyX;
-            h++;
-        }
+        if(enemies[e].enemyY < floorHeight){//ANGIE DO NOT ADD
+            floor[enemies[e].enemyX] = ' ';//ANGIE DO NOT ADD
+            holes[h] = enemies[e].enemyX;//ANGIE DO NOT ADD
+            h++;//ANGIE DO NOT ADD
+        }//ANGIE DO NOT ADD
         
     }
 
@@ -148,9 +152,9 @@ int main(){
         stars[s].starX = randomizer('x', worldLength);
         stars[s].starY = randomizer('y', worldLength);
         stars[s].collected = false; 
-    }
+    }//angie6 end
     
-
+    //tiff add gamestate if statements for layout
     //loop while running program
     while(quit == false){
         
@@ -278,20 +282,7 @@ int main(){
                                 enemies[e].moveCounterX += 1;
                             } else {
                                 enemies[e].moveCounterX = 0;
-                            }
-                            /*if(enemies[e].ascend == true && enemies[e].enemyY >= 16){//move up
-                                
-                                if(enemies[e].enemyY == 16){
-                                    enemies[e].ascend = false;
-                                }
-                                enemies[e].enemyY -= 1;
-                            } else if(enemies[e].ascend==false){
-                                if(enemies[e].enemyY == floorHeight){
-                                    enemies[e].ascend = true;
-                                }
-                                enemies[e].enemyY += 1;
-                            }*/
-                            
+                            }                            
                         }
                     }
                     //draw values
@@ -381,19 +372,6 @@ int main(){
                             } else {
                                 enemies[e].moveCounterX = 0;
                             }
-                            /*if(enemies[e].ascend == true && enemies[e].enemyY >= 16){//move up
-                                
-                                if(enemies[e].enemyY == 16){
-                                    enemies[e].ascend = false;
-                                }
-                                enemies[e].enemyY -= 1;
-                            } else if(enemies[e].ascend==false){
-                                if(enemies[e].enemyY == floorHeight){
-                                    enemies[e].ascend = true;
-                                }
-                                enemies[e].enemyY += 1;
-                            }*/
-                            
                         }
                     }
 
@@ -476,18 +454,6 @@ int main(){
                 } else {
                     enemies[e].moveCounterX = 0;
                 }
-                /*if(enemies[e].ascend == true && enemies[e].enemyY >= 16){//move up
-                    
-                    if(enemies[e].enemyY == 16){
-                        enemies[e].ascend = false;
-                    }
-                    enemies[e].enemyY -= 1;
-                } else if(enemies[e].ascend==false){
-                    if(enemies[e].enemyY == floorHeight){
-                        enemies[e].ascend = true;
-                    }
-                    enemies[e].enemyY += 1;
-                }*/
                 
             }
         }
@@ -507,7 +473,7 @@ int main(){
         napms(100);//changes the frames per second(higher number means slower change)
     }
 }
-
+//tiff3Mon start
 void drawGround(){
     
     /* draw floor */
@@ -530,8 +496,8 @@ void drawMario(bool stario, int Y, int X, char sprite){
     mvaddch(Y, X, sprite);
     attroff(COLOR_PAIR(3));
     
-}
-
+}//tiff3Mon end
+//angie1Mon start
 void drawEnemies(struct enemy enemies[], int numEnemies, int cameraX){
     for(int e = 0; e < numEnemies; e++){
         int screenEnemyX = enemies[e].enemyX - cameraX;
@@ -555,8 +521,8 @@ void drawStars(struct star stars[], int numStars, int cameraX){
         }
     }
     
-}
-
+}//angieMon1 end
+//tiffMon2 start
 void drawCastleBuffer(int y, int x, const char *line){
 
     for(int i = 0; line[i] != '\0'; i++){
@@ -571,8 +537,8 @@ void drawCastleBuffer(int y, int x, const char *line){
         mvaddch(y, drawX, line[i]);
     }
 
-}
-
+}//tiffMon2 start
+//tiff2 start
 void drawCastle(int screenX){
 
     drawCastleBuffer(floorHeight - 14, screenX, "               |\\");
@@ -591,7 +557,8 @@ void drawCastle(int screenX){
     drawCastleBuffer(floorHeight - 1, screenX,"| |        |  | |  |        | |");
     drawCastleBuffer(floorHeight, screenX,"| |________|  | |  |________| |");
 }
-
+//tiff2 end
+//tiff3 mon start
 int collisionChecker(struct enemy enemies[], int numEnemies, int holes[])
 {
     for(int e = 0; e < numEnemies; e++)
@@ -625,8 +592,8 @@ int collisionChecker(struct enemy enemies[], int numEnemies, int holes[])
     }
 
     return -1;
-}
-
+}//tiff3Mon end
+//angie2Mon start
 bool starioChecker(float marioX, float marioY, int numStars, struct star stars[]){
 
     for(int i = 0; i < numStars; i++){
@@ -637,8 +604,8 @@ bool starioChecker(float marioX, float marioY, int numStars, struct star stars[]
     }
 
     return false;
-}
-
+}//angie2mon end
+//angie7 start
 int randomizer(char direction, int worldLength){
     
     int randVal = 0;
@@ -650,7 +617,7 @@ int randomizer(char direction, int worldLength){
     }
     
     return randVal;
-}
+}//angie7 end
 
 void gameOver(){
     mvprintw(floorHeight/2, (COLS-10)/2, "GAME OVER!");
@@ -661,7 +628,7 @@ void gameOver(){
 void gameWin(){
     //TODO: add game win screen
 }
-
+//tiff1 start
 char spriteChanger(char spriteVal, GameState currentState){
     return spriteVal;
-}
+}//tiff1 end
