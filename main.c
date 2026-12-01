@@ -43,8 +43,8 @@ GameState currentState = IDLE; //starting gamestate
 
 char spriteChanger(char spriteVal, GameState currentState);//tiff add
 int randomizer(char direction, int worldLength);//angie add
-void gameOver(void);
-void gameWin(void);
+void gameOver(void);//angietues add
+void gameWin(void);//angietues add
 int collisionChecker(struct enemy enemies[], int numEnemies, int holes[]);//tiffmon add
 void drawGround(void); //tiffmon add
 void drawEnemies(struct enemy enemies[], int numEnemies, int cameraX);//angiemon add
@@ -54,33 +54,33 @@ void drawMario(bool stario, int Y, int X, char sprite);//tiffmon add
 bool starioChecker(float marioX, float marioY, int numStars, struct star stars[]);//angiemon add
 void drawCastleBuffer(int y, int x, const char *line);//tiff add
 
-float marioX = 0.0f; //the sprite's location at start
-float marioY = 20.0f; //the sprite's location at start
-int cameraX = 0; //camera location used to scroll
-int cameraY = 0; //may not need but the camera Y location
-int worldX = 0; //world X location 
-int worldY = 0; //may not need but the world Y location
-int floorHeight = 20;
-bool started = false;
-char sprite;
+float marioX = 0.0f; //the sprite's location at start //tiffmon add
+float marioY = 20.0f; //the sprite's location at start //tifmon add
+int cameraX = 0; //camera location used to scroll //tifftues 
+int cameraY = 0; //may not need but the camera Y location //tiff tues
+int worldX = 0; //world X location //angiemon
+int worldY = 0; //may not need but the world Y location //angiemon
+int floorHeight = 20; //tifftues
+bool started = false; //tifftues add
+char sprite; //angietues add
 char starSprite = '*'; //angie add
 char enemiesSprite = 'E'; //angie add
 int worldLength; //angie add and set to 200 for now
-float oldMarioX;
-float oldMarioY;
+float oldMarioX; //tifftues add
+float oldMarioY; //tifftues add
 
 //angie3 just add "int main(){ return 0;}" so the main is in there so it doesn't look weird
 int main(){
-    int key; //value for the user input
-    int collision = -1;
-    int screenX;
-    bool gameWon = false;
-    int collisionX; //TODO: need to initialize lower down
-    int collisionY = 10;
-    bool quit = false;
-    bool stario = false;
-    float starioStartX = -1;
-    bool hole = false;
+    int key; //value for the user input //tiff
+    int collision = -1; //angietues add
+    int screenX; //tifftues add
+    bool gameWon = false; //angietues add
+    int collisionX; //TODO: need to initialize lower down //tiffmon
+    int collisionY = 10; //tiffmon
+    bool quit = false; //tiffmon add
+    bool stario = false; //angietues add
+    float starioStartX = -1; //tifftues add
+    bool hole = false; //tifmon
 
     //printf("Working");
 
