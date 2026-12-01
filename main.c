@@ -129,25 +129,26 @@ int main(){
         floor[f] = '_';
     }
 
-    int h = 0;
+
+    int h = 0;//angieMon add this line
     //angie6 start
     for(int e = 0; e < numEnemies; e++){
         enemies[e].enemyX = randomizer('x', worldLength);
         enemies[e].enemyY = randomizer('y', worldLength);
         enemies[e].moveCounterX = randomizer('y', worldLength) - 18;
         enemies[e].ascend = true;
-        if(enemies[e].enemyY < floorHeight){//ANGIE DO NOT ADD
-            floor[enemies[e].enemyX] = ' ';//ANGIE DO NOT ADD
-            holes[h] = enemies[e].enemyX;//ANGIE DO NOT ADD
-            h++;//ANGIE DO NOT ADD
-        }//ANGIE DO NOT ADD
+        if(enemies[e].enemyY < floorHeight){//ANGIE add these lines now please <3
+            floor[enemies[e].enemyX] = ' ';//ANGIE 
+            holes[h] = enemies[e].enemyX;//ANGIE 
+            h++;//ANGIE 
+        }//ANGIE 
         
     }
-
+//angieMon7 add start
     //number stars & locations assignments
     int numStars = worldLength/100; //TODO: might change this for less/more stars
     struct star stars[numStars];
-
+//angieMon7 add end
     for(int s = 0; s < numStars; s++){
         stars[s].starX = randomizer('x', worldLength);
         stars[s].starY = randomizer('y', worldLength);
@@ -164,7 +165,7 @@ int main(){
         
         //stario = starioChecker(marioX, marioY,starX, starY);
         
-
+        //angieTues 1 start
         if(marioX == worldLength+15){
             gameWon = true;
         }
@@ -202,10 +203,10 @@ int main(){
         } else if(gameWon == true){//game won
             sprite = spriteChanger('W',WIN);
             gameWin();
-
+        //angietues 1 end
         } else {//game playing 
 
-
+            //tiffTues 1 start
             if(key == 32){//spacebar code
                 currentState = JUMPING;
                 started = true; //remove start prompt
@@ -402,11 +403,8 @@ int main(){
                 sprite = spriteChanger('M',IDLE);
             }
         }
-
-        if(marioX == worldLength){
-            mvprintw(0,worldLength,"END");
-        }
-        
+        //tiff Tues 1 end
+        //angie tues 7 start
         clear();
 
         
@@ -470,7 +468,7 @@ int main(){
         mvprintw(0,10, "Press space to start");
         
         refresh();//refreshes the frame
-        napms(100);//changes the frames per second(higher number means slower change)
+        napms(100);//changes the frames per second(higher number means slower change) //angietues 7 end
     }
 }
 //tiff3Mon start
@@ -618,7 +616,7 @@ int randomizer(char direction, int worldLength){
     
     return randVal;
 }//angie7 end
-
+//angietues 4 start
 void gameOver(){
     mvprintw(floorHeight/2, (COLS-10)/2, "GAME OVER!");
     refresh();
@@ -627,7 +625,7 @@ void gameOver(){
 
 void gameWin(){
     //TODO: add game win screen
-}
+}//angietues 4end
 //tiff1 start
 char spriteChanger(char spriteVal, GameState currentState){
     return spriteVal;
