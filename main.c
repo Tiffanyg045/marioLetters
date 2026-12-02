@@ -113,13 +113,12 @@ int main (){
      for(int f = 0; f < worldLength; f++){
         floor[f] = '_';
     }
-    int h =0;
     for(int e = 0; e < numEnemies; e++){
         enemies[e].enemyX = randomizer('x', worldLength);
         enemies[e].enemyY = randomizer('y', worldLength);
         enemies[e].moveCounterX = randomizer('y', worldLength) - 18;    
         floor[enemies[e].enemyX] = ' ';
-        holes[h] = enemies[e].enemyX;
+        holes[e] = enemies[e].enemyX;
     }
     int numStars = worldLength/100; 
     struct star stars[numStars];
@@ -293,7 +292,7 @@ void updateGame(struct enemy enemies[], int numEnemies, int holes[], struct star
     mvprintw(0,0, "Press space to start");
 
     refresh();
-    napms(50);
+    napms(80);
 }
 
 void drawMario(bool stario, int Y, int X, char sprite){
