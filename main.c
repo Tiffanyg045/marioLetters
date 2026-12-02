@@ -66,8 +66,9 @@ char sprite; //angietues add
 char starSprite = '*'; //angie add
 char enemiesSprite = 'E'; //angie add
 int worldLength; //angie add and set to 200 for now
-float oldMarioX; //tifftues add
-float oldMarioY; //tifftues add
+float oldMarioX = 0.0f; //tifftues add
+float oldMarioY = 20.0f; //tifftues add
+bool quit = false; //tiffmon add
 
 //angie3 just add "int main(){ return 0;}" so the main is in there so it doesn't look weird
 int main(){
@@ -77,7 +78,7 @@ int main(){
     bool gameWon = false; //angietues add
     int collisionX; //TODO: need to initialize lower down //tiffmon
     int collisionY = 10; //tiffmon
-    bool quit = false; //tiffmon add
+    
     bool stario = false; //angietues add
     float starioStartX = -1; //tifftues add
     bool hole = false; //tifmon
@@ -97,7 +98,7 @@ int main(){
     curs_set(0);
     //angie4mon start
     srand(time(NULL));
-    worldLength = (rand() % 500) + 300;
+    worldLength = 200;//(rand() % 500) + 300;
     
     //use these to change the font colors
     start_color();
@@ -136,14 +137,11 @@ int main(){
         enemies[e].enemyX = randomizer('x', worldLength);
         enemies[e].enemyY = randomizer('y', worldLength);
         enemies[e].moveCounterX = randomizer('y', worldLength) - 18;
-        enemies[e].ascend = true;
-        if(enemies[e].enemyY < floorHeight){//ANGIE add these lines now please <3
-            floor[enemies[e].enemyX] = ' ';//ANGIE 
-            holes[h] = enemies[e].enemyX;//ANGIE 
-            h++;//ANGIE 
-        }//ANGIE 
-        
+        enemies[e].ascend = true;//ANGIE add these lines now please <3
+        floor[enemies[e].enemyX] = ' ';//ANGIE 
+        holes[e] = enemies[e].enemyX;//ANGIE          
     }
+
 //angieMon7 add start
     //number stars & locations assignments
     int numStars = worldLength/100; //TODO: might change this for less/more stars
@@ -216,9 +214,10 @@ int main(){
                     oldMarioX = marioX;
                     oldMarioY = marioY;
                     
-                    if(marioX < COLS/2){
-                        marioX++;
+                    if(marioX > COLS/2){
+                        cameraX = marioX - (COLS / 2);
                     }
+                    marioX++;
                     marioY--; //moving upwards
                     collision = collisionChecker(enemies, numEnemies, holes);
 
@@ -251,11 +250,6 @@ int main(){
                         return 0;
                     }
 
-                    /*if (marioX > COLS / 2)
-                    {
-                        cameraX = marioX - (COLS / 2);
-                    }*/
-
                     screenX = marioX - cameraX;
 
                     clear(); //need this or hanging frames print
@@ -273,7 +267,7 @@ int main(){
 
                     screenX = marioX - cameraX;
                     
-                    if(started == true){
+                    /*if(started == true){
                         for(int e = 0; e < numEnemies; e++){
                             if(enemies[e].moveCounterX < 3){
                                 enemies[e].enemyX -= 1;
@@ -285,10 +279,17 @@ int main(){
                                 enemies[e].moveCounterX = 0;
                             }                            
                         }
-                    }
+                    }*/
                     //draw values
                     drawEnemies(enemies, numEnemies, cameraX);
                     drawStars(stars, numStars, cameraX);
+                    int castleWorldX = worldLength;
+                    int castleScreenX = castleWorldX - cameraX;
+
+                    if(castleScreenX >= 0 && castleScreenX < COLS)
+                    {
+                        drawCastle(castleScreenX);
+                    }
 
                     
                     if(stario == true){
@@ -306,9 +307,10 @@ int main(){
                     oldMarioX = marioX;
                     oldMarioY = marioY;
 
-                    if(marioX < COLS/2){
-                        marioX++;
+                    if(marioX > COLS/2){
+                        cameraX = marioX - (COLS / 2);
                     }
+                    marioX++;
                     marioY++;
 
                     collision = collisionChecker(enemies, numEnemies, holes);
@@ -362,7 +364,7 @@ int main(){
                         }
                     }
                     screenX = marioX - cameraX;
-                    if(started == true){
+                    /*if(started == true){
                         for(int e = 0; e < numEnemies; e++){
                             if(enemies[e].moveCounterX < 3){
                                 enemies[e].enemyX -= 1;
@@ -374,11 +376,17 @@ int main(){
                                 enemies[e].moveCounterX = 0;
                             }
                         }
-                    }
+                    }*/
 
                     drawEnemies(enemies, numEnemies, cameraX);
                     drawStars(stars, numStars, cameraX);
+                    int castleWorldX = worldLength;
+                    int castleScreenX = castleWorldX - cameraX;
 
+                    if(castleScreenX >= 0 && castleScreenX < COLS)
+                    {
+                        drawCastle(castleScreenX);
+                    }
                     if(stario == true){
                         drawMario(true, marioY, screenX, sprite);
                     } else{
@@ -441,7 +449,7 @@ int main(){
 
         screenX = marioX - cameraX;
 
-        if(started == true){
+        /*if(started == true){
             for(int e = 0; e < numEnemies; e++){
                 if(enemies[e].moveCounterX < 3){
                     enemies[e].enemyX -= 1;
@@ -454,7 +462,9 @@ int main(){
                 }
                 
             }
-        }
+
+            
+        }*/
 
         drawEnemies(enemies, numEnemies, cameraX);
         drawStars(stars, numStars, cameraX);
@@ -500,7 +510,7 @@ void drawEnemies(struct enemy enemies[], int numEnemies, int cameraX){
     for(int e = 0; e < numEnemies; e++){
         int screenEnemyX = enemies[e].enemyX - cameraX;
         if(screenEnemyX >= 0 && screenEnemyX < COLS){
-            mvprintw(enemies[e].enemyY - 1, screenEnemyX, "(%d,%d)", enemies[e].enemyX, enemies[e].enemyY);
+            mvprintw(enemies[e].enemyY - 1, screenEnemyX, "(%d,%d)", enemies[e].enemyX, enemies[e].enemyY); //TODO: remove after testing
             attron(COLOR_PAIR(1));
             mvaddch(enemies[e].enemyY, screenEnemyX, enemiesSprite); //draw enemies sprites
             attroff(COLOR_PAIR(1));
@@ -544,7 +554,7 @@ void drawCastle(int screenX){
     drawCastleBuffer(floorHeight - 12, screenX,"               |");
     drawCastleBuffer(floorHeight - 11, screenX,"              / \\");
     drawCastleBuffer(floorHeight - 10, screenX,"             /   \\");
-    drawCastleBuffer(floorHeight - 9, screenX,"            | { } |");
+    drawCastleBuffer(floorHeight - 9, screenX,"            | {P} |");
     drawCastleBuffer(floorHeight - 8, screenX,"           _|     |_");
     drawCastleBuffer(floorHeight - 7, screenX,"          /         \\");
     drawCastleBuffer(floorHeight - 6, screenX,"         /     /\\    \\");
@@ -578,9 +588,11 @@ int collisionChecker(struct enemy enemies[], int numEnemies, int holes[])
             return e;
         }
     }
-
+//TODO: something here needs a timer buffer
     for(int h = 0; h < numEnemies; h++){
         if(marioX == holes[h] && marioY == 20){
+            clear();
+            spriteChanger('F',FALL);
             refresh();
             quit = true;
             gameOver();
